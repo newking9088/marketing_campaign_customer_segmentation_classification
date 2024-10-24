@@ -3,6 +3,41 @@ This repository contains a machine learning project to optimize marketing strate
 
 # Enhance Marketing Campaign: Optimizing Term Deposit Subscriptions with 2-Fold Strategies of Segmentation and Classification
 
+# Quick Link
+
+[Model Deployment](https://marketing-campaign-mlprediction-dashboard-nawarajpaudel.streamlit.app/)
+
+[Blogpost](https://nycdatascience.com/blog/student-works/machine-learning/data-driven-strategies-to-boost-bank-term-deposits-and-customer-loyalty/)
+
+# Table of Contents
+- [Executive Summary](#executive-summary)
+- [Background](#background)
+- [Motivation](#motivation)
+- [Challenges](#challenges)
+- [Methodologies](#methodologies)
+  - [Handling Missing Data](#handling-missing-data)
+  - [Customer Segmentation](#customer-segmentation)
+  - [Outlier Handling](#outlier-handling)
+  - [Multicollinearity Check](#multicollinearity-check)
+  - [Categorical Feature Transformation](#categorical-feature-transformation)
+  - [Encoding Categorical Features](#encoding-categorical-features)
+  - [Handling Imbalanced Data](#handling-imbalanced-data)
+  - [Model Selection, Evaluation, and Hyperparameter Tuning](#model-selection-evaluation-and-hyperparameter-tuning)
+    - [Evaluation Metrics](#evaluation-metrics)
+    - [Hyperparameter Tuning](#hyperparameter-tuning)
+    - [Optimal Threshold Tuning](#optimal-threshold-tuning)
+- [Discussion](#discussion)
+  - [Model Performance](#model-performance)
+  - [Impact of Data Balancing Techniques](#impact-of-data-balancing-techniques)
+  - [Challenges and Limitations](#challenges-and-limitations)
+- [Recommendations](#recommendations)
+  - [Tier 1: High Probability (0.8 - 1.0) Group](#tier-1-high-probability-08---10-group)
+  - [Tier 2: Medium Probability (0.5 - 0.8) Group](#tier-2-medium-probability-05---08-group)
+  - [Tier 3: Low Probability (0.3 to 0.5) Group](#tier-3-low-probability-03-to-05-group)
+- [Practical Applications](#practical-applications)
+- [Future Work](#future-work)
+- [References](#references)
+
 ## Executive Summary
 
 A term deposit or certificate of deposit (CD) is a type of savings account offered by financial institutions. It features a lock-up period ranging from months to several years and provides a better interest rate than traditional bank savings accounts. Despite the fact that Certificates of Deposit (CDs) are insured up to $250,000 USD when deposited in Federal Deposit Insurance Corporation (FDIC) insured banks, and short-term CDs offered interest rates exceeding 6% in 2023, the prevalence of CD accounts remained comparatively low in contrast to savings accounts. According to a 2023 Forbes Advisor survey, only 3% of people have never opened a savings account, whereas 41% have never opened a CD.
