@@ -1,0 +1,21 @@
+[project]
+name = "term-deposit-calls"
+version = "0.1.0"
+description = "Rank bank customers by how likely they are to subscribe to a term deposit, before calling them"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "xgboost>=2.1",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+include = ["evaluate.py", "tests/*.py"]
