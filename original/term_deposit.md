@@ -1,3 +1,5 @@
+> **Superseded.** See the [README](../README.md) for the corrected evaluation.
+
 # Customer Subscription Prediction for Term Deposits: A Binary Classification Approach
 
 ## Overview

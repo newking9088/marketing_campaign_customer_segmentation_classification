@@ -4,9 +4,31 @@ A bank sells term deposits by phone and can't call everyone. This project ranks 
 
 **Result:** When tested on a random sample of calls, the model finds 44% of subscribers in the first 10% of calls. A simple rule, calling past subscribers first, finds 25%. When tested on the most recent calls, the model does about as well as chance and the simple rule wins. I would not deploy this model.
 
+![Subscribers reached by the model and by the rule, on a random sample and on the latest calls](docs/diagrams/results.svg)
+
+## Run it
+
+You need [uv](https://docs.astral.sh/uv/).
+
+```bash
+git clone https://github.com/newking9088/marketing_campaign_customer_segmentation_classification.git
+cd marketing_campaign_customer_segmentation_classification
+uv run streamlit run app.py
+```
+
+The page opens in your browser. Choose how many customers to call, and see how many subscribers the model and the rule reach.
+
+![The app on the latest calls: the rule reaches 576 subscribers and the model 296](docs/images/app.png)
+
+To rerun the whole evaluation, which takes about a minute and prints its results as JSON:
+
+```bash
+uv run python evaluate.py
+```
+
 ## What was wrong
 
-The [original analysis](docs/original-analysis.md) reported a recall of 77% and an F1 score of 0.66. Two mistakes made those numbers too good:
+The [original analysis](original/README.md) reported a recall of 77% and an F1 score of 0.66. Two mistakes made those numbers too good:
 
 | Mistake | Why it matters |
 |---|---|
@@ -47,32 +69,19 @@ These rules were fixed before any test score was computed:
 
 [Tests](tests/test_evaluate.py) fail if call length returns, if test rows affect the model or the threshold, or if this page and [results.json](results.json) disagree. CI reruns the whole evaluation on every change.
 
-## Run it
-
-You need [uv](https://docs.astral.sh/uv/). The evaluation takes about a minute and prints its results as JSON.
-
-```bash
-uv sync --locked
-uv run python evaluate.py
-```
-
 ## Limits
 
 - The data covers one bank in Portugal from 2008 to 2010, and its customers may not resemble others.
 - The data has no dates. The latest-calls test relies on the publisher's statement that rows are in date order.
 - Several features describe the economy, not the customer. They are the likely reason the model does not carry over to a later period, but I have not tested that.
 - The model depends on a random seed, and XGBoost samples rows differently on Windows and Linux. Over eight seeds, the random-sample results moved by about one point. On the latest calls, ROC-AUC ranged from 0.46 to 0.53 and the first 20% of calls reached 19% to 23% of subscribers. The intervals above do not include this.
-- The app in `deploy_model_on_cloud` still uses the original model. See the [open issues](../../issues).
 
-## Files
+## Learn more
 
-| Path | What it is |
-|---|---|
-| `evaluate.py` | The corrected evaluation |
-| `results.json` | Its output |
-| `tests/` | The checks described above |
-| `docs/original-analysis.md`, `term_deposit_classification.ipynb` | The original analysis, superseded |
-| `data/raw_data/bank_data.csv` | The data |
+- [Architecture](docs/architecture.md): how the rows are split, and what a real campaign would add
+- [Decision records](docs/decisions/README.md): why call length is out, why there are two tests, and other choices
+- [Original analysis](original/README.md): the first version, superseded
+- [How I run this repository](docs/how-i-work.md), [Releasing](docs/releasing.md), and the [project board](https://github.com/users/newking9088/projects/3)
 
 ## Data and license
 

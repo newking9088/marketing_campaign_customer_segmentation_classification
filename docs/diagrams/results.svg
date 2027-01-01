@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">Subscribers reached in the first 10% and 20% of calls</title><desc id="d">On a random sample the model reaches more subscribers than the rule. On the latest calls it reaches fewer.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6e7781"/></marker></defs>
+<rect x=".5" y=".5" width="879" height="399" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="40" y="44" font-size="18" font-weight="600" fill="#1f2328" text-anchor="start">Share of subscribers reached</text>
+<text x="40" y="86" font-size="15" font-weight="600" fill="#1f2328" text-anchor="start">Random sample of calls</text>
+<text x="40" y="124" font-size="14" font-weight="400" fill="#59636e" text-anchor="start">First 10% of calls</text>
+<rect x="190" y="102" width="374" height="16" rx="2" fill="#0969da"/>
+<text x="571.7068965517241" y="115" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">44%</text>
+<rect x="190" y="122" width="217" height="16" rx="2" fill="#bc4c00"/>
+<text x="414.53017241379314" y="135" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">25%</text>
+<text x="40" y="176" font-size="14" font-weight="400" fill="#59636e" text-anchor="start">First 20% of calls</text>
+<rect x="190" y="154" width="550" height="16" rx="2" fill="#0969da"/>
+<text x="748.4849137931035" y="167" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">65%</text>
+<rect x="190" y="174" width="289" height="16" rx="2" fill="#bc4c00"/>
+<text x="486.89008620689657" y="187" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">34%</text>
+<text x="40" y="234" font-size="15" font-weight="600" fill="#1f2328" text-anchor="start">Latest calls</text>
+<text x="40" y="272" font-size="14" font-weight="400" fill="#59636e" text-anchor="start">First 10% of calls</text>
+<rect x="190" y="250" width="99" height="16" rx="2" fill="#0969da"/>
+<text x="297.0551181102362" y="263" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">12%</text>
+<rect x="190" y="270" width="191" height="16" rx="2" fill="#bc4c00"/>
+<text x="388.69783464566933" y="283" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">22%</text>
+<text x="40" y="324" font-size="14" font-weight="400" fill="#59636e" text-anchor="start">First 20% of calls</text>
+<rect x="190" y="302" width="166" height="16" rx="2" fill="#0969da"/>
+<text x="364.3188976377953" y="315" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">20%</text>
+<rect x="190" y="322" width="315" height="16" rx="2" fill="#bc4c00"/>
+<text x="513.0019685039371" y="335" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">37%</text>
+<rect x="190" y="366" width="14" height="14" rx="2" fill="#0969da"/>
+<text x="212" y="378" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">Model</text>
+<rect x="290" y="366" width="14" height="14" rx="2" fill="#bc4c00"/>
+<text x="312" y="378" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">Past subscribers first, no model</text>
+</svg>

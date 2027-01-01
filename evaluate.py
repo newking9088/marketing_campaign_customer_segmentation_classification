@@ -125,7 +125,8 @@ def measure(truth, scores, threshold=None, repeats=500):
     return result
 
 
-def run(kind):
+def fit(kind):
+    """Fit the models on training rows, and choose one and its threshold on validation rows."""
     features, subscribed = load()
     train, validation, test = split(features, subscribed, kind)
     models, on_validation = candidates(features), {}
@@ -137,21 +138,32 @@ def run(kind):
     threshold = best_f1_threshold(
         subscribed.iloc[validation], models[chosen].predict_proba(features.iloc[validation])[:, 1]
     )
-    truth = subscribed.iloc[test]
     return {
-        "rows": {"train": len(train), "validation": len(validation), "test": len(test)},
-        "subscribed": {
-            "train": float(subscribed.iloc[train].mean()),
-            "validation": float(subscribed.iloc[validation].mean()),
-            "test": float(truth.mean()),
-        },
+        "features": features,
+        "subscribed": subscribed,
+        "rows": {"train": train, "validation": validation, "test": test},
         "validation_average_precision": on_validation,
         "chosen": chosen,
+        "threshold": threshold,
+        "model": models[chosen],
+    }
+
+
+def run(kind):
+    fitted = fit(kind)
+    rows, chosen, subscribed = fitted["rows"], fitted["chosen"], fitted["subscribed"]
+    features, truth = fitted["features"].iloc[rows["test"]], subscribed.iloc[rows["test"]]
+    scores = fitted["model"].predict_proba(features)[:, 1]
+    return {
+        "rows": {part: len(numbers) for part, numbers in rows.items()},
+        "subscribed": {
+            part: float(subscribed.iloc[numbers].mean()) for part, numbers in rows.items()
+        },
+        "validation_average_precision": fitted["validation_average_precision"],
+        "chosen": chosen,
         "test": {
-            chosen: measure(
-                truth, models[chosen].predict_proba(features.iloc[test])[:, 1], threshold
-            ),
-            "past subscribers first": measure(truth, past_subscribers_first(features.iloc[test])),
+            chosen: measure(truth, scores, fitted["threshold"]),
+            "past subscribers first": measure(truth, past_subscribers_first(features)),
         },
     }
 

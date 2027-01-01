@@ -16,7 +16,8 @@ Use only public or made-up customer data, in code, issues, tests, and screenshot
 3. Create a short-lived branch from the current `main`, named with the issue number and a short name, such as `12-add-calibration`.
 4. Open a draft [pull request](../../pulls) and fill in the template.
 5. When [CI](../../actions) passes and you have reviewed your own diff, mark it ready for review.
-6. A maintainer reviews it and merges it, and the branch is deleted.
+6. A maintainer reviews it and merges it, and the branch is deleted. See [How I run this repository](docs/how-i-work.md).
+7. Changes reach users in a [release](../../releases). See [Releasing](docs/releasing.md).
 
 ## Link a pull request to its issue
 
@@ -40,6 +41,7 @@ uv run python evaluate.py --check results.json
 - One self-contained change, small enough to review in one sitting.
 - A test that fails without the change.
 - New results in `results.json` and the README, if you change the data, the model, or the evaluation. Say which rules you fixed before you saw the test scores.
+- Updated docs, and a [decision record](docs/decisions/README.md) if you change how the project is designed.
 - A line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md), if someone using the project would notice.
 - A short commit message that starts with a verb, such as `Add a calibration check`.
 
