@@ -9,7 +9,7 @@
 
 ### Added
 
-- A second test on the latest calls, where the model does no better than chance
+- A second test on the latest calls, where the model does about as well as chance
 - Tests, CI, issue forms, a contributing guide, and a security policy
 
 ### Removed

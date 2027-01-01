@@ -2,7 +2,7 @@
 
 A bank sells term deposits by phone and can't call everyone. This project ranks customers by how likely they are to subscribe, using only what is known before the call. It is also a corrected evaluation: the first version of this analysis reported results that could not hold up in use.
 
-**Result:** When tested on a random sample of calls, the model finds 44% of subscribers in the first 10% of calls. A simple rule, calling past subscribers first, finds 25%. When tested on the most recent calls, the model does no better than chance and the simple rule wins. I would not deploy this model.
+**Result:** When tested on a random sample of calls, the model finds 44% of subscribers in the first 10% of calls. A simple rule, calling past subscribers first, finds 25%. When tested on the most recent calls, the model does about as well as chance and the simple rule wins. I would not deploy this model.
 
 ## What was wrong
 
@@ -61,6 +61,7 @@ uv run python evaluate.py
 - The data covers one bank in Portugal from 2008 to 2010, and its customers may not resemble others.
 - The data has no dates. The latest-calls test relies on the publisher's statement that rows are in date order.
 - Several features describe the economy, not the customer. They are the likely reason the model does not carry over to a later period, but I have not tested that.
+- The model depends on a random seed, and XGBoost samples rows differently on Windows and Linux. Over eight seeds, the random-sample results moved by about one point. On the latest calls, ROC-AUC ranged from 0.46 to 0.53 and the first 20% of calls reached 19% to 23% of subscribers. The intervals above do not include this.
 - The app in `deploy_model_on_cloud` still uses the original model. See the [open issues](../../issues).
 
 ## Files

@@ -68,7 +68,7 @@ class EvaluateTest(unittest.TestCase):
     def test_check_finds_a_changed_result(self):
         expected = {"a": {"b": 0.50, "c": "x"}}
         self.assertEqual(evaluate.differences(expected, {"a": {"b": 0.51, "c": "x"}}), [])
-        self.assertEqual(evaluate.differences(expected, {"a": {"b": 0.60, "c": "x"}}), ["/a/b"])
+        self.assertEqual(evaluate.differences(expected, {"a": {"b": 0.70, "c": "x"}}), ["/a/b"])
         self.assertEqual(evaluate.differences(expected, {"a": {"b": 0.50, "c": "y"}}), ["/a/c"])
 
 

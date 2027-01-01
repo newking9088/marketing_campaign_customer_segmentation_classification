@@ -156,8 +156,12 @@ def run(kind):
     }
 
 
-def differences(expected, actual, allowed=0.02, name=""):
-    """Names of results that differ. Scores may move slightly between computers."""
+def differences(expected, actual, allowed=0.06, name=""):
+    """Names of results that differ.
+
+    XGBoost samples rows differently on Windows and Linux. That moves the latest-calls scores
+    by up to 0.05, and the random-sample scores by about 0.01.
+    """
     if isinstance(expected, dict):
         if expected.keys() != actual.keys():
             return [name or "keys"]
