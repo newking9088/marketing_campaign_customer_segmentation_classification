@@ -74,7 +74,11 @@ by_rule = int(table.loc[table["rule"] <= calls, "Subscribed"].sum())
 one, two, three = st.columns(3)
 one.metric("Calls", f"{calls:,}", f"of {len(table):,} customers", "off", delta_arrow="off")
 two.metric(
-    "Subscribers reached by the model", f"{by_model:,}", f"{by_model / total:.0%} of all", "off"
+    "Subscribers reached by the model",
+    f"{by_model:,}",
+    f"{by_model / total:.0%} of all",
+    "off",
+    delta_arrow="off",
 )
 three.metric(
     "Reached by the rule", f"{by_rule:,}", f"{by_rule / total:.0%} of all", "off", delta_arrow="off"
